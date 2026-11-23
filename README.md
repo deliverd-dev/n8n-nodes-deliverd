@@ -58,6 +58,20 @@ Put a project's id in **Options → Flow ID** and the request joins that
 project (a flow, in the API), on one timeline with the approvals, reviews and
 reports that belong to the same piece of work. The project must be open.
 
+## Trigger
+
+**Deliverd Trigger** starts a workflow when something happens in Deliverd:
+an approval decided, an approver's question, a gate refused by policy, a
+review settled, data screening holding text for review, an agent's
+behaviour drifting, a risk indicator going red, and more. Pick the event, and
+optionally one approval, gate or task id, or an `externalId`.
+
+It polls Deliverd's MCP Events log on n8n's polling schedule and keeps its
+place between polls, so nothing is missed and nothing arrives twice. The
+first poll after activating starts from that moment. The token needs the
+scope the event needs (`approvals:read` for approvals, `gates:read` for
+gates). Events are kept seven days.
+
 ## Waiting
 
 **Callback** (the default) pauses the execution, as n8n's Wait node does, and

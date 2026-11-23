@@ -128,9 +128,11 @@ test('poll gives up at the deadline with the request as it stands', async () => 
 test('package.json names the files the build produces', () => {
 	const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 	assert.ok(pkg.keywords.includes('n8n-community-node-package'), 'n8n only lists packages with this keyword');
-	assert.deepEqual(pkg.n8n.nodes, ['dist/nodes/Deliverd/Deliverd.node.js']);
+	assert.deepEqual(pkg.n8n.nodes, ['dist/nodes/Deliverd/Deliverd.node.js', 'dist/nodes/DeliverdTrigger/DeliverdTrigger.node.js']);
 	assert.deepEqual(pkg.n8n.credentials, ['dist/credentials/DeliverdApi.credentials.js']);
 	assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'a verified community node has no runtime dependencies');
 	const codex = JSON.parse(readFileSync(new URL('../nodes/Deliverd/Deliverd.node.json', import.meta.url), 'utf8'));
 	assert.equal(codex.node, `${pkg.name}.deliverd`);
+	const trigger = JSON.parse(readFileSync(new URL('../nodes/DeliverdTrigger/DeliverdTrigger.node.json', import.meta.url), 'utf8'));
+	assert.equal(trigger.node, `${pkg.name}.deliverdTrigger`);
 });
